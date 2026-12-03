@@ -1,0 +1,7 @@
+* text=auto
+*.sh text eol=lf
+*.bat text eol=crlf
+# Patch appliqué sur les fichiers ST tels quels : fins de ligne à ne jamais convertir
+*.patch -text
+*.pdf binary
+*.png binary

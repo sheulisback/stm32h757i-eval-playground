@@ -1,0 +1,28 @@
+[submodule "third_party/stm32h7/stm32h7xx_hal_driver"]
+	path = third_party/stm32h7/stm32h7xx_hal_driver
+	url = https://github.com/STMicroelectronics/stm32h7xx_hal_driver.git
+[submodule "third_party/stm32h7/cmsis_core"]
+	path = third_party/stm32h7/cmsis_core
+	url = https://github.com/STMicroelectronics/cmsis_core.git
+[submodule "third_party/stm32h7/cmsis_device_h7"]
+	path = third_party/stm32h7/cmsis_device_h7
+	url = https://github.com/STMicroelectronics/cmsis_device_h7.git
+[submodule "third_party/mcuboot"]
+	path = third_party/mcuboot
+	url = https://github.com/mcu-tools/mcuboot.git
+[submodule "third_party/stm32h7/stm32_mw_usb_host"]
+	path = third_party/stm32h7/stm32_mw_usb_host
+	url = https://github.com/STMicroelectronics/stm32_mw_usb_host.git
+[submodule "third_party/stm32h7/stm32_mw_fatfs"]
+	path = third_party/stm32h7/stm32_mw_fatfs
+	url = https://github.com/STMicroelectronics/stm32_mw_fatfs.git
+[submodule "third_party/FreeRTOS-Kernel"]
+	path = third_party/FreeRTOS-Kernel
+	url = https://github.com/FreeRTOS/FreeRTOS-Kernel.git
+[submodule "third_party/stm32h7/stm32_otm8009a"]
+	path = third_party/stm32h7/stm32_otm8009a
+	url = https://github.com/STMicroelectronics/stm32-otm8009a.git
+[submodule "third_party/lvgl"]
+	path = third_party/lvgl
+	url = https://github.com/lvgl/lvgl.git
+	shallow = true

@@ -1,0 +1,143 @@
+/* Script d'édition de liens Cortex-M7, STM32H757 (modèle CMake).
+ * D'après stm32h757xx_flash_CM7.ld de ST (cmsis_device_h7). CMake remplace :
+ *   @IMAGE_FLASH_ORIGIN@ : adresse de début du code en flash
+ *   @IMAGE_FLASH_SIZE@   : place disponible pour le code
+ * Sans bootloader : 0x08000000 / 1024K (banque 1 entière). */
+
+ENTRY(Reset_Handler)
+
+/* Pile en haut de la DTCM (RAM 128 Ko, la plus rapide pour le M7) */
+_estack = ORIGIN(RAM) + LENGTH(RAM);
+
+_Min_Heap_Size  = 0x200;
+_Min_Stack_Size = 0x800;
+
+MEMORY
+{
+  FLASH (rx)  : ORIGIN = @IMAGE_FLASH_ORIGIN@, LENGTH = @IMAGE_FLASH_SIZE@
+  RAM   (xrw) : ORIGIN = 0x20000000, LENGTH = 128K
+  RAM_D1 (xrw) : ORIGIN = 0x24000000, LENGTH = 512K
+  RAM_D2 (xrw) : ORIGIN = 0x30000000, LENGTH = 128K
+}
+
+SECTIONS
+{
+  /* Table des vecteurs en tête de l'image */
+  .isr_vector :
+  {
+    . = ALIGN(4);
+    KEEP(*(.isr_vector))
+    . = ALIGN(4);
+  } >FLASH
+
+  .text :
+  {
+    . = ALIGN(4);
+    *(.text)
+    *(.text*)
+    *(.glue_7)
+    *(.glue_7t)
+    *(.eh_frame)
+    KEEP (*(.init))
+    KEEP (*(.fini))
+    . = ALIGN(4);
+    _etext = .;
+  } >FLASH
+
+  .rodata :
+  {
+    . = ALIGN(4);
+    *(.rodata)
+    *(.rodata*)
+    . = ALIGN(4);
+  } >FLASH
+
+  .ARM.extab (READONLY) :
+  {
+    *(.ARM.extab* .gnu.linkonce.armextab.*)
+  } >FLASH
+
+  .ARM (READONLY) :
+  {
+    __exidx_start = .;
+    *(.ARM.exidx*)
+    __exidx_end = .;
+  } >FLASH
+
+  .preinit_array (READONLY) :
+  {
+    PROVIDE_HIDDEN (__preinit_array_start = .);
+    KEEP (*(.preinit_array*))
+    PROVIDE_HIDDEN (__preinit_array_end = .);
+  } >FLASH
+
+  .init_array (READONLY) :
+  {
+    PROVIDE_HIDDEN (__init_array_start = .);
+    KEEP (*(SORT(.init_array.*)))
+    KEEP (*(.init_array*))
+    PROVIDE_HIDDEN (__init_array_end = .);
+  } >FLASH
+
+  .fini_array (READONLY) :
+  {
+    PROVIDE_HIDDEN (__fini_array_start = .);
+    KEEP (*(SORT(.fini_array.*)))
+    KEEP (*(.fini_array*))
+    PROVIDE_HIDDEN (__fini_array_end = .);
+  } >FLASH
+
+  /* Valeurs initiales des variables : stockées en flash, copiées en RAM au démarrage */
+  _sidata = LOADADDR(.data);
+
+  .data :
+  {
+    . = ALIGN(4);
+    _sdata = .;
+    *(.data)
+    *(.data*)
+    . = ALIGN(4);
+    _edata = .;
+  } >RAM AT> FLASH
+
+  /* Fin de l'image en flash (utile pour connaître sa taille) */
+  _image_end = LOADADDR(.data) + SIZEOF(.data);
+
+  . = ALIGN(4);
+  .bss :
+  {
+    _sbss = .;
+    __bss_start__ = _sbss;
+    *(.bss)
+    *(.bss*)
+    *(COMMON)
+    . = ALIGN(4);
+    _ebss = .;
+    __bss_end__ = _ebss;
+  } >RAM
+
+  /* Vérifie à l'édition de liens qu'il reste de la place pour le tas et la pile */
+  ._user_heap_stack :
+  {
+    . = ALIGN(8);
+    PROVIDE ( end = . );
+    PROVIDE ( _end = . );
+    . = . + _Min_Heap_Size;
+    . = . + _Min_Stack_Size;
+    . = ALIGN(8);
+  } >RAM
+
+  /* Tampons DMA en SRAM1 (domaine D2), non initialisés */
+  .dma_buffer (NOLOAD) :
+  {
+    *(.dma_buffer)
+  } >RAM_D2
+
+  /* Tampons de dessin en SRAM AXI (domaine D1), non initialisés */
+  .axi_buffer (NOLOAD) :
+  {
+    *(.axi_buffer)
+  } >RAM_D1
+
+  .ARM.attributes 0 : { *(.ARM.attributes) }
+}
