@@ -23,7 +23,7 @@ On résume ce que chaque étape apporte et son état sur la carte.
 | Dalle tactile | contrôleur FocalTech FT6206 (identifiant 0x11), I2C1 à l'adresse 0x70, 1 ou 2 doigts |
 | Pilote de la puce | `third_party/stm32h7/stm32_otm8009a` v2.0.2 (ST, BSD-3-Clause), sous-module |
 | LVGL | `third_party/lvgl` v9.5.0 (MIT), sous-module sans historique, configurée par `apps/freertos/lv_conf.h` |
-| Code | `common/board/sdram.c`, `common/board/lcd.c`, `common/board/touch.c`, `apps/freertos/ui.c`, sections 5, 7 et 9 de `apps/freertos/app_freertos.c` |
+| Code | `common/board/sdram.c`, `common/board/lcd.c`, `common/board/touch.c`, `apps/freertos/ui.c`, `apps/freertos/display_task.c`, `inputs.c` (tactile), `controller.c` |
 | Image | RGB565, 768 Ko, en SDRAM à 0xD0000000 |
 | Taille de l'image signée | 344 Ko (341 Ko avant le tactile, 56,4 Ko avant LVGL) |
 

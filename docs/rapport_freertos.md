@@ -23,7 +23,7 @@ On résume ce que chaque étape apporte et son état sur la carte.
 | Élément | Valeur |
 | --- | --- |
 | Noyau | FreeRTOS-Kernel V11.3.3 (sous-module `third_party/FreeRTOS-Kernel`), portage `GCC/ARM_CM7/r0p1`, tas `heap_4` de 32 Ko |
-| Code | `apps/freertos/app_freertos.c` (un fichier, 9 sections), `apps/freertos/FreeRTOSConfig.h`, `common/board/` : `joystick.c`, `leds.c`, `i2c_bus.c`, `audio_codec.c`, `audio_out.c` |
+| Code | `apps/freertos/` (un fichier par matériel, liste en tête de `main.c`), `apps/freertos/FreeRTOSConfig.h`, `common/board/` : `joystick.c`, `leds.c`, `i2c_bus.c`, `audio_codec.c`, `audio_out.c` |
 | Taille | 46,8 Ko de flash (image signée : 48 Ko), 37,7 Ko de RAM dont 32 Ko de tas du noyau, 3,8 Ko de SRAM D2 (tampon audio) |
 | Code commun modifié | `SysTick_Handler` en `weak` ; modules ADC, I2C et SAI de la HAL activés ; section `.dma_buffer` du script de liens. Bootloader inchangé (binaire identique) |
 

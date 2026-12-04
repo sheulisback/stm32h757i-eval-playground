@@ -19,7 +19,7 @@ On résume ce que chaque étape apporte et son état sur la carte.
 | Adaptateur de tension | IP4856 (UM2525, § 6.12), piloté par les broches de direction de SDMMC1 |
 | Détection | MFX GPIO15 (0 = carte en place) |
 | Tension des signaux de la carte | MFX GPIO13 (SD_LDO_SEL) à 0 : 2,9 V, sans passage en 1,8 V |
-| Code | `common/board/sd.c`, `common/board/joystick.c` (broches du MFX), section 7 bis de `apps/freertos/app_freertos.c` |
+| Code | `common/board/sd.c`, `common/board/joystick.c` (broches du MFX), `apps/freertos/storage_task.c` |
 | Débits mesurés (32 Ko) | écriture environ 5 Mo/s, lecture 9 à 11 Mo/s |
 | Taille de l'image signée | 353 Ko |
 

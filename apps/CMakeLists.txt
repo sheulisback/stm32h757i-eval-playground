@@ -142,7 +142,9 @@ function(add_freertos_app name version)
     set(linker_script ${CMAKE_CURRENT_BINARY_DIR}/${name}.ld)
     configure_file(${BOARD_LINKER_TEMPLATE} ${linker_script} @ONLY)
 
-    add_executable(${name} freertos/app_freertos.c freertos/melody.c freertos/ui.c)
+    add_executable(${name} freertos/main.c freertos/model.c freertos/controller.c freertos/inputs.c freertos/leds_task.c
+        freertos/sound_task.c freertos/display_task.c freertos/storage_task.c freertos/commands.c
+        freertos/melody.c freertos/ui.c)
     set_target_properties(${name} PROPERTIES SUFFIX ".elf" LINK_DEPENDS ${linker_script})
     target_compile_definitions(${name} PRIVATE APP_VERSION="${version}" ${ARGN})
     target_link_libraries(${name} PRIVATE board console leds joystick touch sd audio_codec audio_out sdram lcd lvgl freertos mcuboot_app)
